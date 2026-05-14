@@ -115,6 +115,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
@@ -2055,6 +2057,103 @@ blockquote {
 
   /* Two column event cards on mobile become stacked */
   .event-card { flex-direction: row; }
+
+  /* ── Collapse ALL inline two-column grids ───────────────────────────── */
+  div[style*="grid-template-columns:1fr 1fr"],
+  div[style*="grid-template-columns: 1fr 1fr"] {
+    display: block !important;
+  }
+
+  div[style*="grid-template-columns:1fr 1fr"] > *,
+  div[style*="grid-template-columns: 1fr 1fr"] > * {
+    margin-bottom: var(--space-8);
+  }
+
+  /* ── Collapse inline asymmetric grid (apostle section 1fr 1.5fr) ────── */
+  div[style*="grid-template-columns:1fr 1.5fr"],
+  div[style*="grid-template-columns: 1fr 1.5fr"] {
+    display: block !important;
+  }
+
+  div[style*="grid-template-columns:1fr 1.5fr"] > *,
+  div[style*="grid-template-columns: 1fr 1.5fr"] > * {
+    margin-bottom: var(--space-8);
+  }
+
+  /* ── Collapse inline 3-column grids ──────────────────────────────────── */
+  div[style*="grid-template-columns:repeat(3,1fr)"],
+  div[style*="grid-template-columns: repeat(3, 1fr)"],
+  div[style*="grid-template-columns:repeat(3, 1fr)"] {
+    display: block !important;
+  }
+
+  div[style*="grid-template-columns:repeat(3,1fr)"] > *,
+  div[style*="grid-template-columns: repeat(3, 1fr)"] > *,
+  div[style*="grid-template-columns:repeat(3, 1fr)"] > * {
+    margin-bottom: var(--space-6);
+  }
+
+  /* ── Welcome card stack — reset height so children stack ────────────── */
+  div[style*="position:relative;height:480px"],
+  div[style*="position: relative; height: 480px"] {
+    height: auto !important;
+    min-height: unset !important;
+  }
+
+  /* ── Card stack main image — full width, static ───────────────────── */
+  div[style*="position:absolute;top:0;right:0;width:80%"] {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: 220px !important;
+    border-radius: 16px !important;
+  }
+
+  /* ── "Re-awakening the Flame" badge — full-width row below image ───── */
+  div[style*="position:absolute;bottom:0;left:0;"] {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100px !important;
+    padding: 20px 24px !important;
+    margin-top: 12px !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* ── Apostle badge (bottom:-20px;right:-20px) — reflow below photo ── */
+  div[style*="position:absolute;bottom:-20px;right:-20px"],
+  div[style*="position: absolute; bottom: -20px; right: -20px"] {
+    position: relative !important;
+    bottom: auto !important;
+    right: auto !important;
+    margin-top: 16px !important;
+    width: 100% !important;
+    border-radius: 12px !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* ── Events / section flex header — stack on mobile ─────────────────── */
+  div[style*="display:flex;justify-content:space-between;align-items:flex-end"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  /* ── Section padding overrides (dark sections use inline padding) ───── */
+  section[style*="padding:80px 0"],
+  section[style*="padding: 80px 0"],
+  section[style*="padding:64px 0"],
+  section[style*="padding: 64px 0"] {
+    padding: 48px 0 !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
