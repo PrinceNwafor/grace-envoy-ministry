@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Find help and a word from God for your situation at Grace Envoy Int'l Ministry." />
+  <title id="page-title">Find Help — Grace Envoy Int'l Ministry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .detail-hero {
+      min-height: 480px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .detail-hero__bg {
+      position: absolute;
+      inset: 0;
+      transition: background 0.4s;
+    }
+    .detail-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.2) 100%);
+    }
+    .detail-hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .detail-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+    .detail-hero__back:hover { color: #fff; }
+    .detail-hero__back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+    .detail-hero__eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .detail-hero__title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 60px);
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .detail-hero__sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+    .detail-hero__icon {
+      font-size: 56px;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    /* Content sections */
+    .help-detail-body { padding: 80px 0; }
+    .help-scripture-card {
+      background: var(--color-cream);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+      padding: 32px 40px;
+      margin-bottom: 48px;
+    }
+    .help-scripture-card__verse {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--color-primary-dark);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .help-scripture-card__ref {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .help-message h3 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--color-primary-dark);
+      margin-bottom: 16px;
+    }
+    .help-message p {
+      font-size: 17px;
+      color: var(--color-text-soft);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .help-message strong { color: var(--color-primary-dark); }
+
+    .prayer-card {
+      background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+      border-radius: var(--radius-2xl);
+      padding: 48px;
+      color: white;
+      margin: 56px 0;
+    }
+    .prayer-card__label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .prayer-card__title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .prayer-card__body {
+      font-size: 16px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.9;
+      font-style: italic;
+    }
+    .prayer-card__body strong { color: #fff; font-style: normal; }
+
+    .help-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 40px 0;
+    }
+    .help-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px;
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border-light);
+    }
+    .help-step__num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .help-step__title {
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+    .help-step__desc {
+      font-size: 15px;
+      color: var(--color-text-soft);
+      line-height: 1.7;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .related-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      border: 1px solid var(--color-border-light);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .related-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .related-card__icon { font-size: 28px; margin-bottom: 12px; display: block; }
+    .related-card__title { font-weight: 700; color: var(--color-primary-dark); margin-bottom: 6px; font-size: 16px; }
+    .related-card__sub { font-size: 14px; color: var(--color-muted); line-height: 1.6; }
+
+    .cta-strip {
+      background: var(--color-accent);
+      border-radius: var(--radius-2xl);
+      padding: 48px;
+      text-align: center;
+      margin-top: 64px;
+    }
+    .cta-strip h3 { color: white; font-family: var(--font-serif); font-size: 28px; margin-bottom: 12px; }
+    .cta-strip p { color: rgba(255,255,255,0.82); font-size: 16px; margin-bottom: 28px; line-height: 1.7; }
+    .cta-strip__btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 768px) {
+      .detail-hero { min-height: 400px; padding: 0 0 56px; }
+      .prayer-card { padding: 32px 24px; }
+      .cta-strip { padding: 32px 24px; }
+      .help-scripture-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" data-transparent="true" style="background:transparent;position:fixed;">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="Logos/images (1).jpg" alt="Grace Envoy Logo" class="nav__logo-img" />
+        <div><div class="nav__logo-text">Grace Envoy Int'l</div><div class="nav__logo-sub">Ministry</div></div>
+      </a>
+      <ul class="nav__links">
+        <li><a href="about.html" class="nav__link">About</a></li>
+        <li><a href="sermons.html" class="nav__link">Sermons</a></li>
+        <li><a href="ministries.html" class="nav__link">Ministries</a></li>
+        <li><a href="events.html" class="nav__link">Events</a></li>
+        <li><a href="find-help.html" class="nav__link nav__link--active nav__link--find-help">Find Help</a></li>
+        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="give.html" class="btn btn--secondary btn--sm">Give</a>
+        <a href="plan-visit.html" class="btn btn--primary btn--sm">Plan a Visit</a>
+        <button class="nav__menu-btn" id="menu-btn"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav__logo"><img src="Logos/images (1).jpg" alt="Logo" style="width:40px;height:40px;border-radius:50%;border:2px solid #27AE60;" /></div>
+    <button class="mobile-nav__close" id="mobile-nav-close">✕</button>
+    <ul class="mobile-nav__links">
+      <li><a href="index.html" class="mobile-nav__link">Home</a></li>
+      <li><a href="about.html" class="mobile-nav__link">About</a></li>
+      <li><a href="sermons.html" class="mobile-nav__link">Sermons</a></li>
+      <li><a href="ministries.html" class="mobile-nav__link">Ministries</a></li>
+      <li><a href="events.html" class="mobile-nav__link">Events</a></li>
+      <li><a href="find-help.html" class="mobile-nav__link mobile-nav__link--find-help">Find Help</a></li>
+      <li><a href="plan-visit.html" class="mobile-nav__link">Plan a Visit</a></li>
+      <li><a href="give.html" class="mobile-nav__link">Give</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+
+    <!-- Dynamic Hero -->
+    <div class="detail-hero" id="detail-hero">
+      <div class="detail-hero__bg" id="hero-bg"></div>
+      <div class="detail-hero__overlay"></div>
+      <div class="container">
+        <div class="detail-hero__content">
+          <a href="find-help.html" class="detail-hero__back">
+            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to Find Help
+          </a>
+          <span class="detail-hero__eyebrow" id="hero-eyebrow">Grace Is Better</span>
+          <div class="detail-hero__icon" id="hero-icon"></div>
+          <h1 class="detail-hero__title" id="hero-title">Loading…</h1>
+          <p class="detail-hero__sub" id="hero-sub"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Body -->
+    <section class="help-detail-body">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:start;" id="detail-layout">
+
+          <!-- Main Column -->
+          <div>
+            <!-- Scripture -->
+            <div class="help-scripture-card reveal" id="scripture-card">
+              <div class="help-scripture-card__verse" id="scripture-verse"></div>
+              <div class="help-scripture-card__ref" id="scripture-ref"></div>
+            </div>
+
+            <!-- Message -->
+            <div class="help-message reveal" id="help-message-body"></div>
+
+            <!-- Steps -->
+            <div class="reveal" id="steps-section">
+              <h3 style="font-family:var(--font-serif);font-size:24px;color:var(--color-primary-dark);margin-bottom:24px;" id="steps-title"></h3>
+              <div class="help-steps" id="steps-list"></div>
+            </div>
+
+            <!-- Prayer -->
+            <div class="prayer-card reveal" id="prayer-card">
+              <span class="prayer-card__label">A Prayer For You</span>
+              <div class="prayer-card__title" id="prayer-title"></div>
+              <div class="prayer-card__body" id="prayer-body"></div>
+            </div>
+
+            <!-- CTA Strip -->
+            <div class="cta-strip reveal">
+              <h3>Ready to Take the Next Step?</h3>
+              <p>Our team is here to walk with you. Submit a prayer request, connect with a pastor, or simply come to one of our services — you are welcome exactly as you are.</p>
+              <div class="cta-strip__btns">
+                <a href="contact.html#prayer" class="btn btn--white btn--lg">Submit Prayer Request</a>
+                <a href="plan-visit.html" class="btn btn--ghost btn--lg">Plan a Visit</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div style="position:sticky;top:100px;">
+            <!-- Quick Contact -->
+            <div style="background:white;border-radius:var(--radius-2xl);padding:32px;box-shadow:var(--shadow-md);border:1px solid var(--color-border-light);margin-bottom:24px;" class="reveal">
+              <h4 style="margin-bottom:8px;font-size:18px;">Need to Talk to Someone?</h4>
+              <p style="font-size:14px;color:var(--color-muted);margin-bottom:20px;line-height:1.6;">Our pastoral team is available to pray with you and offer guidance.</p>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <a href="https://wa.me/2348000000000" target="_blank" class="btn btn--primary btn--full">Chat on WhatsApp</a>
+                <a href="contact.html#prayer" class="btn btn--secondary btn--full">Prayer Request Form</a>
+                <a href="tel:+2348000000000" style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--color-primary);font-weight:600;padding:12px;border-radius:var(--radius-lg);border:1px solid var(--color-border);text-decoration:none;">
+                  📞 +234 800 000 0000
+                </a>
+              </div>
+            </div>
+
+            <!-- Service Times -->
+            <div style="background:var(--color-cream);border-radius:var(--radius-2xl);padding:28px;border:1px solid var(--color-border-light);" class="reveal">
+              <h4 style="margin-bottom:16px;font-size:16px;">Join Us This Week</h4>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--color-border-light);">
+                  <span style="color:var(--color-text-soft);">Sunday Celebration</span>
+                  <span style="font-weight:700;color:var(--color-primary);">9:00am</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--color-border-light);">
+                  <span style="color:var(--color-text-soft);">Covenant Recovery</span>
+                  <span style="font-weight:700;color:var(--color-primary);">Sundays</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:14px;">
+                  <span style="color:var(--color-text-soft);">Midweek Service</span>
+                  <span style="font-weight:700;color:var(--color-primary);">Wed 6:00pm</span>
+                </div>
+              </div>
+              <a href="plan-visit.html" class="btn btn--primary btn--full btn--sm" style="margin-top:20px;">Plan a Visit →</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Related Topics -->
+        <div class="reveal" style="margin-top:80px;">
+          <div class="section-header section-header--center" style="margin-bottom:32px;">
+            <span class="section-header__label">Also Available</span>
+            <h2>More Ways We Can Help</h2>
+          </div>
+          <div class="related-grid" id="related-grid"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Scripture Banner -->
+    <div class="scripture-banner" id="bottom-scripture">
+      <p class="scripture-banner__text" id="bottom-verse"></p>
+      <p class="scripture-banner__ref" id="bottom-ref"></p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__flame-line"></div>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo"><img src="Logos/images (1).jpg" alt="Logo" class="footer__logo-img" /><div><span class="footer__logo-name">Grace Envoy Int'l</span><div style="font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;">Ministry</div></div></a>
+          <p class="footer__tagline">Re-awakening the Flame. Grace is Better. No More Curses.</p>
+          <div class="footer__service-times">
+            <div class="footer__service-time"><span>Sunday Celebration</span><span>9:00am</span></div>
+            <div class="footer__service-time"><span>Covenant Recovery</span><span>Sundays</span></div>
+            <div class="footer__service-time"><span>Midweek Service</span><span>Wed 6:00pm</span></div>
+          </div>
+        </div>
+        <div><h4 class="footer__col-title">Explore</h4><ul class="footer__links"><li><a href="about.html" class="footer__link">About Us</a></li><li><a href="beliefs.html" class="footer__link">Our Beliefs</a></li><li><a href="ministries.html" class="footer__link">Ministries</a></li><li><a href="sermons.html" class="footer__link">Sermons</a></li><li><a href="find-help.html" class="footer__link">Find Help</a></li></ul></div>
+        <div><h4 class="footer__col-title">Connect</h4><ul class="footer__links"><li><a href="plan-visit.html" class="footer__link">Plan a Visit</a></li><li><a href="give.html" class="footer__link">Give Online</a></li><li><a href="contact.html#prayer" class="footer__link">Prayer Request</a></li><li><a href="contact.html" class="footer__link">Contact Us</a></li></ul></div>
+        <div><h4 class="footer__col-title">Find Us</h4><ul class="footer__links"><li><span class="footer__link" style="cursor:default;color:rgba(255,255,255,0.55);">Grace Envoy Int'l Ministry<br>Nigeria</span></li><li style="margin-top:8px;"><a href="tel:+2348000000000" class="footer__link">+234 800 000 0000</a></li><li><a href="mailto:info@graceenvoy.org" class="footer__link">info@graceenvoy.org</a></li></ul></div>
+      </div>
+      <div class="footer__bottom"><p>© 2025 Grace Envoy Int'l Ministry. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/2348000000000" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="white"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script>
+    const TOPICS = {
+      hurting: {
+        eyebrow: 'Comfort & Healing',
+        icon: '💚',
+        title: 'When You\'re Hurting',
+        sub: 'God sees every tear you have cried. His grace is sufficient for you right now, and His strength is perfected in your weakness.',
+        bg: 'linear-gradient(135deg,#0A1F0D,#2E7D36)',
+        scripture: {
+          verse: '"He heals the brokenhearted and binds up their wounds."',
+          ref: 'Psalm 147:3'
+        },
+        message: `
+          <h3>You Don't Have to Carry This Alone</h3>
+          <p>Pain has a way of making us feel completely isolated — as if no one could possibly understand what we are walking through. But God does. He is not distant from your suffering. He is Emmanuel — God with you — right in the middle of it.</p>
+          <p>The Word of God declares that He is <strong>close to the brokenhearted and saves those who are crushed in spirit</strong> (Psalm 34:18). That is not a distant promise — that is where He chooses to be. He runs toward pain, not away from it.</p>
+          <p>Apostle Innocent Amaechi often says this: <em>"Grace is not something you earn when you are strong enough. Grace is what God gives you when you have nothing left."</em> Whatever caused your pain — a loss, a betrayal, an illness, a wound that no one else can see — Grace is Better, and God's grace is available to you right now.</p>
+          <p>You do not need to have all the answers. You do not need to pretend you are okay. Come as you are — wounded, weary, and honest — and let God meet you there. He is already there waiting.</p>
+        `,
+        stepsTitle: 'Practical Steps Toward Healing',
+        steps: [
+          { title: 'Name Your Pain Before God', desc: 'Be honest in prayer. Pour out exactly what you are feeling — grief, anger, confusion. God is not surprised, and He is not put off by your honesty.' },
+          { title: 'Receive His Word as Medicine', desc: 'Psalm 107:20 says He sent His Word and healed them. Speak scriptures of comfort aloud daily. Let the Word reframe your reality.' },
+          { title: 'Connect With the Community', desc: 'Isolation deepens pain. Come to a service, join a ministry group, or simply reach out to us — you were not meant to heal alone.' },
+          { title: 'Let Time and Grace Work Together', desc: 'Healing is a process, not a switch. Be patient with yourself. Grace covers the journey, not just the destination.' }
+        ],
+        prayer: {
+          title: 'A Prayer for the Hurting',
+          body: 'Lord, I bring my pain to You right now. You see every place I am wounded, every night I have cried, every weight I have been carrying in silence. Your Word says You are close to the brokenhearted — so I invite You into this broken place. <strong>Heal me, Lord</strong>, from the inside out. Let Your grace cover what I cannot fix on my own. Let Your peace, which surpasses understanding, guard my heart today. I declare that <strong>You are my Healer</strong>, and I will not be consumed by this pain. In the name of Jesus, Amen.'
+        },
+        bottomVerse: '"He gives strength to the weary and increases the power of the weak."',
+        bottomRef: 'Isaiah 40:29'
+      },
+
+      bound: {
+        eyebrow: 'Deliverance & Freedom',
+        icon: '🔥',
+        title: 'When You Feel Bound',
+        sub: 'No chain was forged that the blood of Jesus cannot break. Whatever has held you — addiction, generational patterns, spiritual bondage — freedom is your inheritance.',
+        bg: 'linear-gradient(135deg,#1A0A0A,#4A1A0A)',
+        scripture: {
+          verse: '"So if the Son sets you free, you will be free indeed."',
+          ref: 'John 8:36'
+        },
+        message: `
+          <h3>No More Curses — This Is Your Moment of Freedom</h3>
+          <p>Bondage takes many forms. Some people feel trapped by addiction. Others are ensnared by generational patterns — the same destruction that destroyed a parent now threatening to repeat. Some feel a spiritual heaviness they cannot explain. And some are bound by shame — convinced they have gone too far for grace to reach them.</p>
+          <p>But here is the truth that Grace Envoy Int'l Ministry is built upon: <strong>No More Curses.</strong> Galatians 3:13 is not a slogan — it is a settled legal reality in the courts of Heaven. <em>"Christ redeemed us from the curse of the law by becoming a curse for us."</em> That means every chain was legally broken at Calvary.</p>
+          <p>Apostle Innocent Amaechi teaches that deliverance is not merely an emotional experience — it is the application of a finished work. You are not fighting for victory; you are enforcing a victory already won. The Name of Jesus carries authority over every demonic stronghold, every generational curse, every pattern the enemy has tried to establish in your bloodline.</p>
+          <p>You do not have to remain where you are. The Spirit of the Lord is upon this ministry <strong>"to proclaim liberty to the captives and the opening of the prison to those who are bound"</strong> (Isaiah 61:1). That Word was written for you, for this moment.</p>
+        `,
+        stepsTitle: 'Walking Into Freedom',
+        steps: [
+          { title: 'Identify and Name the Bondage', desc: 'You cannot be free from what you refuse to name. Be specific in prayer — tell God exactly what has held you. Confession is the first step of deliverance.' },
+          { title: 'Apply the Blood and the Name', desc: 'The weapons of our warfare are mighty through God. Plead the blood of Jesus over your life, your mind, your family. Declare His Name with authority over every chain.' },
+          { title: 'Renounce Every Open Door', desc: 'Repent of any agreements made with darkness — knowingly or unknowingly. Break soul ties, renounce occult involvement or ancestral covenants in Jesus\' Name.' },
+          { title: 'Stay Covered in Community', desc: 'Sustained freedom requires sustained community. Join our deliverance-focused Covenant Recovery Service and connect with the body for accountability and ongoing prayer.' }
+        ],
+        prayer: {
+          title: 'A Declaration of Freedom',
+          body: 'Father, I come before You in the Name of Jesus Christ. I thank You that <strong>the Son has set me free</strong>, and I am free indeed. Right now, I renounce every bondage, every generational curse, every chain the enemy has placed on my life. I plead the blood of Jesus over my mind, my body, my family, and my destiny. <strong>No More Curses</strong> — I break every yoke, every stronghold, every agreement with darkness, in the Name that is above every name. I receive my freedom now. I am the righteousness of God in Christ Jesus. The Spirit of the Lord has anointed me and I walk free today and every day. In Jesus\' mighty Name, Amen.'
+        },
+        bottomVerse: '"The Spirit of the Sovereign Lord is on me, because the Lord has anointed me to proclaim freedom for the captives."',
+        bottomRef: 'Isaiah 61:1'
+      },
+
+      lost: {
+        eyebrow: 'Purpose & Destiny',
+        icon: '🌅',
+        title: 'When You Feel Lost',
+        sub: 'God did not create you by accident and He has not forgotten your purpose. Even in the wilderness, He is re-awakening the flame of destiny within you.',
+        bg: 'linear-gradient(135deg,#0A0A1F,#1A1A4A)',
+        scripture: {
+          verse: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."',
+          ref: 'Jeremiah 29:11'
+        },
+        message: `
+          <h3>You Are Not an Accident — Your Destiny Is Intact</h3>
+          <p>Feeling lost is one of the most disorienting experiences a person can face. It is not always dramatic — sometimes it is the quiet, creeping sense that life has veered off course, that the fire you once had has gone out, that you no longer know who you are or where you are going.</p>
+          <p>But here is what the Word declares: <strong>God knows the plans He has for you.</strong> Not vague, abstract plans — specific, detailed, hope-filled plans. Your purpose was settled before the foundation of the world (Ephesians 1:4–5). The enemy cannot erase what God inscribed into your eternity before time began.</p>
+          <p>The name of this ministry — <em>Grace Envoy</em> — speaks to being sent with a message of grace to a specific place and people. You, too, are an envoy. You were sent here with a specific assignment. When you feel lost, it is often because circumstances have obscured the call, not cancelled it. The flame has not gone out; it simply needs to be <strong>re-awakened</strong>.</p>
+          <p>Apostle Innocent Amaechi's teaching on destiny is grounded in this truth: God is not a God of wasted seasons. Even the wilderness years — the confusion, the delay, the detours — are curriculum in the school of destiny. Moses spent 40 years in the desert before his burning-bush moment. Your desert is preparation, not punishment.</p>
+        `,
+        stepsTitle: 'Finding Your Way Back',
+        steps: [
+          { title: 'Return to Your Original Fire', desc: 'Ask yourself: what once made you come alive in God? What gifts, what calling, what scripture lit something in you? Go back to those places and let God rekindle the flame.' },
+          { title: 'Seek Prophetic Alignment', desc: 'Come to a service where the Word is preached with apostolic clarity. God often re-ignites purpose through a fresh encounter with His voice in the assembly.' },
+          { title: 'Stop Comparing Timelines', desc: 'Your journey is not running behind someone else\'s schedule. You are on God\'s timeline for your specific assignment. Trust the pace of your process.' },
+          { title: 'Serve Where You Are', desc: 'Purpose often crystallises through serving others. Plug into one of our ministries and let your gifts be activated in community — that is where God\'s direction often becomes clearest.' }
+        ],
+        prayer: {
+          title: 'A Prayer for the Lost',
+          body: 'Lord, I admit that I feel lost — uncertain of my direction, unsure of my identity, and struggling to find the flame I once had. But I thank You that <strong>You have not forgotten me</strong>. You know the plans You have for me — plans for hope and a future. Right now, I ask You to <strong>re-awaken the flame</strong> of purpose within me. Speak clearly. Open the doors that are assigned to me. Close every door that leads away from my destiny. Lead me by Your Spirit into everything You created me to be. I trust You with my timeline. In Jesus\' Name, Amen.'
+        },
+        bottomVerse: '"He restores my soul. He leads me in paths of righteousness for his name\'s sake."',
+        bottomRef: 'Psalm 23:3'
+      },
+
+      afraid: {
+        eyebrow: 'Courage & Peace',
+        icon: '🛡️',
+        title: 'When You\'re Afraid',
+        sub: 'Fear is real — but it is not final. God\'s perfect love casts out every fear, and the same Spirit that raised Christ from the dead lives in you.',
+        bg: 'linear-gradient(135deg,#1A1A0A,#3A3A0A)',
+        scripture: {
+          verse: '"For God has not given us a spirit of fear, but of power and of love and of a sound mind."',
+          ref: '2 Timothy 1:7'
+        },
+        message: `
+          <h3>Fear Is Not Your Portion — Peace Is Your Inheritance</h3>
+          <p>Fear comes in many forms. Sometimes it is the fear of the future — of what might happen, of what you might lose. Sometimes it is the anxiety of the present — a diagnosis, a financial cliff, a relationship in freefall. And sometimes it is a deeper, spiritual dread that has no clear name. All of these are real, and God acknowledges every one of them.</p>
+          <p>But God's answer to fear is not denial — it is truth. The most repeated command in the entire Bible is <strong>"Do not be afraid."</strong> It is not said once. It is said hundreds of times, because God knew we would need to hear it over and over. And He never commands what He does not also empower.</p>
+          <p>1 John 4:18 says that <em>"perfect love drives out fear."</em> This is not willpower or positive thinking — this is the supernatural invasion of God's love into the space where fear lives. When you encounter the love of God in its fullness, fear cannot remain. The two cannot coexist.</p>
+          <p>At Grace Envoy, we declare that <strong>Grace is Better</strong> — better than fear, better than anxiety, better than every worst-case scenario the enemy has tried to play in your mind. You were not designed to live in fear. You were designed to live in the peace that surpasses understanding, the peace that Jesus Himself left you as His last gift before the cross.</p>
+        `,
+        stepsTitle: 'Standing Firm Against Fear',
+        steps: [
+          { title: 'Expose Fear to the Light of the Word', desc: 'Write down what you are afraid of, then find the scripture that directly contradicts it. Fear grows in darkness. Bring it into the light of God\'s Word.' },
+          { title: 'Pray in the Spirit', desc: 'When words fail, let the Holy Spirit intercede through you (Romans 8:26). Praying in tongues builds up your spirit and displaces the spirit of fear.' },
+          { title: 'Worship Through the Fear', desc: 'Jehoshaphat sent worshippers ahead of the army (2 Chronicles 20). Praise is the posture of a spirit that refuses to bow to fear. Worship your way through.' },
+          { title: 'Speak to the Mountain', desc: 'Jesus said to speak to the mountain (Mark 11:23). Open your mouth and declare the Word over your situation. Fear shrinks in the presence of a declarative faith.' }
+        ],
+        prayer: {
+          title: 'A Prayer Against Fear',
+          body: 'Father, I come to You with every fear I am carrying right now. I name them before You — [the things that keep me awake at night, the what-ifs, the dread]. Your Word says You have not given me a spirit of fear, but of <strong>power, love, and a sound mind</strong>. So right now, I reject the spirit of fear in Jesus\' Name. I refuse to bow to anxiety, to panic, to dread. I receive Your perfect love — the love that drives out every fear. I declare that <strong>I am not afraid</strong> because You are with me. Your rod and Your staff comfort me. I will not be moved. The peace of God that surpasses all understanding now guards my heart and my mind. In Jesus\' Name, Amen.'
+        },
+        bottomVerse: '"Peace I leave with you; my peace I give you. Do not let your hearts be troubled and do not be afraid."',
+        bottomRef: 'John 14:27'
+      },
+
+      family: {
+        eyebrow: 'Covenant & Restoration',
+        icon: '🏠',
+        title: 'Family in Crisis',
+        sub: 'The enemy targets families because healthy families carry the covenant of God into generations. What the enemy meant to destroy, God is restoring — marriage, children, relationships, legacy.',
+        bg: 'linear-gradient(135deg,#0A1F1A,#0A3A2A)',
+        scripture: {
+          verse: '"As for me and my house, we will serve the Lord."',
+          ref: 'Joshua 24:15'
+        },
+        message: `
+          <h3>Your Family Was Designed to Carry God\'s Covenant</h3>
+          <p>Few things are as painful as watching your family fracture. A marriage unravelling, children walking away from faith, conflict that has become a permanent fixture, a household heavy with tension or silence. Family crisis reaches parts of us that no other crisis can touch — because family is where we are most exposed, most vulnerable, and most deeply loved.</p>
+          <p>But we must understand something about why the enemy targets families so relentlessly: <strong>healthy, covenant families are the most powerful unit in the Kingdom of God.</strong> When a marriage stands, it is a testimony to the world of Christ's covenant with the Church (Ephesians 5:32). When children are raised in the fear of the Lord, they become arrows of destiny shot into the next generation (Psalm 127:4). The enemy knows this — which is why he fights families so hard.</p>
+          <p>Our Covenant Recovery Service exists specifically because Grace Envoy Int'l Ministry understands the covenant dimension of family. This is not just counselling — this is the application of divine covenant authority over the household. <strong>What God joined together, no force of hell can permanently separate</strong> when believers stand in agreement and activate the covenant.</p>
+          <p>Apostle Innocent Amaechi teaches that covenant is stronger than circumstance. No matter how broken the situation appears, the Word of God carries restoration power. Prodigal children come home. Hardened hearts soften. Marriages that seemed beyond saving have been rebuilt on the Rock — stronger than before the storm.</p>
+        `,
+        stepsTitle: 'Covenant Steps for Your Household',
+        steps: [
+          { title: 'Establish an Altar in Your Home', desc: 'Begin daily family prayer, even if only one person participates at first. An altar in your home creates a spiritual environment where God can move.' },
+          { title: 'Pray Specifically and Persistently', desc: 'Name each family member before God. Pray their destiny, their protection, their return. Do not pray vague prayers — be specific. Persistence moves Heaven (Luke 18:1–8).' },
+          { title: 'Attend Our Covenant Recovery Service', desc: 'Our Sunday Covenant Recovery Service is designed for families walking through crisis. Come, bring your situation, and receive the Word and prayer that carries covenant authority.' },
+          { title: 'Seek Pastoral Support', desc: 'Reach out to us directly. We offer confidential pastoral conversations for couples, parents, and families navigating crisis. You do not have to navigate this alone.' }
+        ],
+        prayer: {
+          title: 'A Covenant Prayer for Your Family',
+          body: 'Covenant-keeping God, I come before You on behalf of my family. I declare by faith that <strong>as for me and my house, we will serve the Lord</strong>. I cover my family — every member — with the blood of Jesus Christ. I break every assignment of the enemy against my marriage, my children, my household. Every spirit of division, confusion, and destruction — I bind it in Jesus\' Name. I release peace, love, unity, and covenant faithfulness into my home right now. Lord, <strong>restore what has been stolen, rebuild what has been broken, and bring home every prodigal</strong>. This family belongs to You. In the Name of Jesus, Amen.'
+        },
+        bottomVerse: '"He will turn the hearts of the parents to their children, and the hearts of the children to their parents."',
+        bottomRef: 'Malachi 4:6'
+      },
+
+      breakthrough: {
+        eyebrow: 'Dominion & Promotion',
+        icon: '👑',
+        title: 'Seeking Breakthrough',
+        sub: 'Heaven has a specific breakthrough appointed for you. It is not a matter of if — it is a matter of positioning. Step into the posture of faith that receives what God has already declared.',
+        bg: 'linear-gradient(135deg,#1F0A1A,#4A0A3A)',
+        scripture: {
+          verse: '"The one who breaks open the way will go up before them; they will break through the gate and go out."',
+          ref: 'Micah 2:13'
+        },
+        message: `
+          <h3>Your Breakthrough Is Not Delayed — It Is Being Positioned</h3>
+          <p>There is a particular kind of spiritual exhaustion that comes from contending for something over a long period of time. You have prayed, you have believed, you have declared — and yet the door has not opened, the situation has not shifted, the promise has not manifested. This can feel like silence. But silence from Heaven is never absence from Heaven.</p>
+          <p>The Word declares that the Spirit of God is a <em>Breaker</em> — the One who goes before us and breaks through every gate (Micah 2:13). Breakthrough is not a human achievement; it is a divine invasion. And when the Breaker leads the way, <strong>no gate can hold</strong>.</p>
+          <p>Apostle Innocent Amaechi preaches with apostolic authority that every believer has a realm of dominion — a territory, a season, a dimension of life that God has specifically designated for their breakthrough. The "Shout of Dominion" that echoes through our services is not religious noise — it is the sound of a people who have understood who they are in Christ and are enforcing that reality.</p>
+          <p>Grace is Better — not just for forgiveness, but for promotion. God's grace covers not only your past but also your future. He is able to do <strong>exceedingly, abundantly above all that you ask or think</strong> (Ephesians 3:20). You have not asked for too much. You have not waited too long. Your breakthrough is not cancelled — it is calibrated.</p>
+        `,
+        stepsTitle: 'Postures That Position for Breakthrough',
+        steps: [
+          { title: 'Declare, Don\'t Just Pray', desc: 'There is a difference between asking and declaring. Once you have asked, begin to declare the promise. Speak it as accomplished, not anticipated. Faith calls things that are not as though they are (Romans 4:17).' },
+          { title: 'Give in Faith', desc: 'Seed sowing is a Kingdom principle of breakthrough (Luke 6:38). Consider giving a specific, intentional offering as an act of faith. Many great breakthroughs in scripture were preceded by an act of sacrificial giving.' },
+          { title: 'Fast with a Focused Confession', desc: 'Isaiah 58 describes the fast that breaks chains and opens prison doors. Combine strategic fasting with specific scripture declarations over your situation.' },
+          { title: 'Join the Shout of Dominion', desc: 'Come to our Sunday services and join your faith with the community. There is a corporate anointing for breakthrough in the assembly. When we shout together in faith, walls come down (Joshua 6).' }
+        ],
+        prayer: {
+          title: 'A Dominion Declaration',
+          body: 'Father, I stand in faith before You today. I have waited, I have contended, and I have not let go of Your promise over my life. Your Word declares that You are the <strong>God who breaks through</strong> — and I call upon that covenant today. I break every spiritual blockage, every satanic delay, every demonic assignment against my breakthrough. I declare that my <strong>promotion comes from the Lord</strong>. I declare that every door the enemy has shut is being reopened now, in Jesus\' Name. I release my faith as a seed into this moment and I declare that my harvest is ready and my breakthrough comes now. <strong>Exceeding, abundantly, above all I ask or think</strong> — that is what You have promised, and that is what I receive. In Jesus\' mighty Name, Amen.'
+        },
+        bottomVerse: '"Now to him who is able to do immeasurably more than all we ask or imagine, according to his power that is at work within us."',
+        bottomRef: 'Ephesians 3:20'
+      }
+    };
+
+    const ALL_TOPICS = [
+      { key: 'hurting',     icon: '💚', title: 'When You\'re Hurting',   sub: 'Comfort and healing for your pain' },
+      { key: 'bound',       icon: '🔥', title: 'When You Feel Bound',    sub: 'Break free from every chain' },
+      { key: 'lost',        icon: '🌅', title: 'When You Feel Lost',     sub: 'Re-awaken your purpose and destiny' },
+      { key: 'afraid',      icon: '🛡️', title: 'When You\'re Afraid',   sub: 'Stand in courage and God\'s peace' },
+      { key: 'family',      icon: '🏠', title: 'Family in Crisis',       sub: 'Covenant restoration for your home' },
+      { key: 'breakthrough',icon: '👑', title: 'Seeking Breakthrough',   sub: 'Declare dominion and receive your promise' }
+    ];
+
+    function getTopicKey() {
+      const params = new URLSearchParams(window.location.search);
+      const t = (params.get('topic') || '').toLowerCase();
+      return TOPICS[t] ? t : 'hurting';
+    }
+
+    function render() {
+      const key   = getTopicKey();
+      const data  = TOPICS[key];
+
+      // Page title
+      document.title = data.title + ' — Grace Envoy Int\'l Ministry';
+      document.getElementById('page-title').textContent = data.title + ' — Grace Envoy Int\'l Ministry';
+
+      // Hero
+      document.getElementById('hero-bg').style.background = data.bg;
+      document.getElementById('hero-eyebrow').textContent = data.eyebrow;
+      document.getElementById('hero-icon').textContent = data.icon;
+      document.getElementById('hero-title').textContent = data.title;
+      document.getElementById('hero-sub').textContent = data.sub;
+
+      // Scripture
+      document.getElementById('scripture-verse').textContent = data.scripture.verse;
+      document.getElementById('scripture-ref').textContent = data.scripture.ref;
+
+      // Message
+      document.getElementById('help-message-body').innerHTML = data.message;
+
+      // Steps
+      document.getElementById('steps-title').textContent = data.stepsTitle;
+      const stepsList = document.getElementById('steps-list');
+      stepsList.innerHTML = data.steps.map((s, i) => `
+        <div class="help-step">
+          <div class="help-step__num">${String(i + 1).padStart(2, '0')}</div>
+          <div>
+            <div class="help-step__title">${s.title}</div>
+            <div class="help-step__desc">${s.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Prayer
+      document.getElementById('prayer-title').textContent = data.prayer.title;
+      document.getElementById('prayer-body').innerHTML = data.prayer.body;
+
+      // Bottom scripture
+      document.getElementById('bottom-verse').textContent = data.bottomVerse;
+      document.getElementById('bottom-ref').textContent = data.bottomRef;
+
+      // Related topics (exclude current)
+      const relatedGrid = document.getElementById('related-grid');
+      const related = ALL_TOPICS.filter(t => t.key !== key);
+      relatedGrid.innerHTML = related.map(t => `
+        <a href="find-help-detail.html?topic=${t.key}" class="related-card">
+          <span class="related-card__icon">${t.icon}</span>
+          <div class="related-card__title">${t.title}</div>
+          <div class="related-card__sub">${t.sub}</div>
+        </a>
+      `).join('');
+    }
+
+    // Responsive sidebar stacking
+    function applyLayout() {
+      const layout = document.getElementById('detail-layout');
+      if (window.innerWidth < 900) {
+        layout.style.gridTemplateColumns = '1fr';
+      } else {
+        layout.style.gridTemplateColumns = '1fr 340px';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      render();
+      applyLayout();
+      window.addEventListener('resize', applyLayout);
+    });
+  </script>
+</body>
+</html>
